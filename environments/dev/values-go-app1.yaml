@@ -1,0 +1,17 @@
+replicaCount: 1
+
+image:
+  repository: go-app1
+  tag: dev                   # if you do kind preload
+  pullPolicy: IfNotPresent
+
+service:
+  port: 8080
+
+livenessProbe:
+  httpGet: { path: /hello, port: http }
+readinessProbe:
+  httpGet: { path: /hello,  port: http }
+
+ingress:
+  enabled: false
