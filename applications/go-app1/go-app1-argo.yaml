@@ -6,12 +6,13 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/ajz007/learn-helm
-    path: go-app1/helm
+    repoURL: https://github.com/ajz007/helm-repo
+    path: charts/go-app1
     targetRevision: main
     helm:
       valueFiles:
         - values.yaml
+        - ../../environments/dev/values-go-app1.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: helm-go-app1
